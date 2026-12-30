@@ -116,12 +116,51 @@ section{padding:32px 0}.soft{background:linear-gradient(#f8fbfe,#fff)}.section-t
   <div class="wrap">
     <h2>お問い合わせ</h2>
     <p>第二創業期の継承・立ち上げについて、まずはお気軽にご相談ください。</p>
-    <div class="hubspot-form-wrap">
-      <script src="https://js-na2.hsforms.net/forms/embed/247599229.js" defer></script>
+    <div class="teamos-privacy-consent" style="box-sizing:border-box;max-width:760px;margin:20px auto;padding:18px 20px;background:#fff;color:#24384f;border:1px solid #cbd8e6;border-radius:10px;text-align:left;font-size:15px;line-height:1.7;">
+  <label for="teamos-privacy-agree" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+    <input type="checkbox" id="teamos-privacy-agree" autocomplete="off" style="flex:0 0 auto;width:18px;height:18px;margin:4px 0 0;accent-color:#123d71;" aria-controls="teamos-consent-form">
+    <span><a href="privacy.html" target="_blank" rel="noopener" style="color:#174d88!important;text-decoration:underline;text-underline-offset:3px;">プライバシーポリシー・サイト利用方針</a>を確認し、同意します。</span>
+  </label>
+  <p id="teamos-consent-status" aria-live="polite" style="margin:10px 0 0 28px;font-size:13px;color:#465c73;">同意いただくと、お問い合わせフォームが表示されます。</p>
+  <noscript><p style="margin:8px 0 0 28px;">フォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
+</div>
+<style>[data-teamos-consent-form][hidden]{display:none!important}</style>
+<div class="hubspot-form-wrap" data-teamos-consent-form hidden inert id="teamos-consent-form">
+      
       <div class="hs-form-frame" data-region="na2" data-form-id="88df4be3-2aab-40f8-822f-13db62e55d03" data-portal-id="247599229"></div>
     </div>
   </div>
 </section>
 </main>
 <script>const m=document.querySelector('.menu'),n=document.querySelector('.links');m?.addEventListener('click',()=>{n.style.display=n.style.display==='flex'?'none':'flex';if(innerWidth<=850){n.style.position='absolute';n.style.top='72px';n.style.left='0';n.style.right='0';n.style.background='#fff';n.style.padding='22px';n.style.flexDirection='column';}});</script>
+<footer style="padding:32px 20px;text-align:center;background:#031a3b;color:#a9bdd4;font-size:13px;">© 2027 TEAMOS Inc. All Rights Reserved.<div class="teamos-privacy-link" style="margin-top:10px;text-align:center;"><a href="privacy.html" style="color:inherit!important;text-decoration:underline;text-underline-offset:3px;">プライバシーポリシー</a></div></footer><script>
+(function(){
+  var agree=document.getElementById('teamos-privacy-agree');
+  var form=document.querySelector('[data-teamos-consent-form]');
+  var status=document.getElementById('teamos-consent-status');
+  var loaded=false;
+  if(!agree || !form || !status)return;
+  agree.checked=false;
+  function update(){
+    var accepted=agree.checked;
+    form.hidden=!accepted;
+    form.inert=!accepted;
+    status.textContent=accepted?'お問い合わせフォームに必要事項をご入力ください。':'同意いただくと、お問い合わせフォームが表示されます。';
+    if(accepted && !loaded){
+      loaded=true;
+      var s=document.createElement('script');
+      s.src='https://js-na2.hsforms.net/forms/embed/247599229.js';
+      s.async=true;
+      s.onerror=function(){
+        loaded=false;
+        s.remove();
+        status.textContent='フォームの読み込みに失敗しました。同意欄を一度解除して、再度チェックしてください。';
+      };
+      document.head.appendChild(s);
+    }
+  }
+  agree.addEventListener('change',update);
+  update();
+})();
+</script>
 </body></html>

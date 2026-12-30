@@ -714,9 +714,17 @@ main h2{color:var(--teamos-navy)}
 <div class="container">
 <h2>まずは、いつもの注文書から。</h2>
 <p>現行業務とシステム環境をお伺いし、導入方法をご提案します。</p>
-<div class="hubspot-form-wrap" id="hubspot-contact-form">
-<script defer="" src="https://js-na2.hsforms.net/forms/embed/247599229.js">
-</script>
+<div class="teamos-privacy-consent" style="box-sizing:border-box;max-width:760px;margin:20px auto;padding:18px 20px;background:#fff;color:#24384f;border:1px solid #cbd8e6;border-radius:10px;text-align:left;font-size:15px;line-height:1.7;">
+  <label for="teamos-privacy-agree" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+    <input type="checkbox" id="teamos-privacy-agree" autocomplete="off" style="flex:0 0 auto;width:18px;height:18px;margin:4px 0 0;accent-color:#123d71;" aria-controls="hubspot-contact-form">
+    <span><a href="privacy.html" target="_blank" rel="noopener" style="color:#174d88!important;text-decoration:underline;text-underline-offset:3px;">プライバシーポリシー・サイト利用方針</a>を確認し、同意します。</span>
+  </label>
+  <p id="teamos-consent-status" aria-live="polite" style="margin:10px 0 0 28px;font-size:13px;color:#465c73;">同意いただくと、お問い合わせフォームが表示されます。</p>
+  <noscript><p style="margin:8px 0 0 28px;">フォームを利用するにはJavaScriptを有効にしてください。</p></noscript>
+</div>
+<style>[data-teamos-consent-form][hidden]{display:none!important}</style>
+<div class="hubspot-form-wrap" id="hubspot-contact-form" data-teamos-consent-form hidden inert>
+
 <div class="hs-form-frame" data-form-id="88df4be3-2aab-40f8-822f-13db62e55d03" data-portal-id="247599229" data-region="na2">
 </div>
 <noscript>お問い合わせフォームを表示するにはJavaScriptを有効にしてください。</noscript>
@@ -725,7 +733,7 @@ main h2{color:var(--teamos-navy)}
 </section>
 </main>
 <footer>株式会社TEAMOS ｜ <a href="https://teamos.co.jp/#top">コーポレートサイトへ戻る</a>
-</footer>
+<div class="teamos-privacy-link" style="margin-top:10px;text-align:center;"><a href="privacy.html" style="color:inherit!important;text-decoration:underline;text-underline-offset:3px;">プライバシーポリシー</a></div></footer>
 <script>
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
@@ -747,6 +755,36 @@ main h2{color:var(--teamos-navy)}
       });
     });
   }
+</script>
+<script>
+(function(){
+  var agree=document.getElementById('teamos-privacy-agree');
+  var form=document.querySelector('[data-teamos-consent-form]');
+  var status=document.getElementById('teamos-consent-status');
+  var loaded=false;
+  if(!agree || !form || !status)return;
+  agree.checked=false;
+  function update(){
+    var accepted=agree.checked;
+    form.hidden=!accepted;
+    form.inert=!accepted;
+    status.textContent=accepted?'お問い合わせフォームに必要事項をご入力ください。':'同意いただくと、お問い合わせフォームが表示されます。';
+    if(accepted && !loaded){
+      loaded=true;
+      var s=document.createElement('script');
+      s.src='https://js-na2.hsforms.net/forms/embed/247599229.js';
+      s.async=true;
+      s.onerror=function(){
+        loaded=false;
+        s.remove();
+        status.textContent='フォームの読み込みに失敗しました。同意欄を一度解除して、再度チェックしてください。';
+      };
+      document.head.appendChild(s);
+    }
+  }
+  agree.addEventListener('change',update);
+  update();
+})();
 </script>
 </body>
 </html>
